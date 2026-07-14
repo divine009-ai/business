@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Izven Enterprises Nigeria Limited</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+</head>
+<body>
+
+<!-- ================= HEADER ================= -->
+
+<header>
+
+    <a href="login.html" class="admin-btn">
+
+        <i class="fa-solid fa-user-shield"></i>
+
+        Admin
+
+    </a>
+
+    <div class="logo">
+
+        <h1>IZVEN ENTERPRISES</h1>
+
+        <span>Nigeria Limited</span>
+
+    </div>
+
+</header>
+
+<!-- ================= HERO ================= -->
+
+<section class="hero">
+
+    <div class="hero-content">
+
+        <h1>Freshly Baked Everyday</h1>
+
+        <p>
+
+            Welcome to Izven Enterprises Nigeria Limited.
+
+            We produce quality bread, cakes, pastries and
+            confectioneries with freshness guaranteed.
+
+        </p>
+
+    </div>
+
+</section>
+
+<!-- ================= PRODUCTS ================= -->
+
+<section class="products">
+
+    <h2>Available Products</h2>
+
+    <div class="product-grid" id="productContainer">
+
+        <!-- Firebase will load products here -->
+
+    </div>
+
+</section>
+
+<!-- ================= FOOTER ================= -->
+
+<footer>
+
+    <h2>Izven Enterprises Nigeria Limited</h2>
+
+    <p>
+
+        Freshness • Quality • Satisfaction
+
+    </p>
+
+    <p>
+
+        Email :
+        info@izvenenterprises.com
+
+    </p>
+
+    <p>
+
+        Phone :
+        +234 XXX XXX XXXX
+
+    </p>
+
+    <br>
+
+    <p>
+
+        © 2026 Izven Enterprises Nigeria Limited.
+        All Rights Reserved.
+
+    </p>
+
+</footer>
+
+<!-- Firebase -->
+
+<script src="https://www.gstatic.com/firebasejs/10.13.2/firebase-app-compat.js"></script>
+
+<script src="https://www.gstatic.com/firebasejs/10.13.2/firebase-firestore-compat.js"></script>
+
+<script src="firebase.js"></script>
+
+<script src="script.js"></script>
+
+<script src="https://www.gstatic.com/firebasejs/10.13.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.13.2/firebase-auth-compat.js"></script>
+<script src="firebase.js"></script>
+
+<script>
+
+document.getElementById("adminBtn").addEventListener("click", function(e){
+
+    e.preventDefault();
+
+    firebase.auth().onAuthStateChanged(function(user){
+
+        if(user){
+
+            window.location.href = "admin.html";
+
+        }else{
+
+            window.location.href = "login.html";
+
+        }
+
+    });
+
+});
+
+</script>
+
+</body>
+</html>

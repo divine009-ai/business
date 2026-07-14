@@ -1,0 +1,277 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    background:#f8f6f2;
+    color:#333;
+}
+
+/* ================= HEADER ================= */
+
+header{
+    width:100%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:20px 8%;
+    background:#8B4513;
+    box-shadow:0 3px 12px rgba(0,0,0,.08);
+    position:sticky;
+    top:0;
+    z-index:1000;
+}
+
+.logo{
+    text-align:center;
+}
+
+.logo h1{
+    color:#fff;
+    font-size:32px;
+    letter-spacing:2px;
+}
+
+.logo span{
+    color:#777;
+    font-size:15px;
+}
+
+/* ================= ADMIN BUTTON ================= */
+
+.admin-btn{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    text-decoration:none;
+    color:#8B4513;
+    border:2px solid #8B4513;
+    padding:12px 20px;
+    border-radius:12px;
+    font-weight:600;
+    transition:.35s;
+    background:#fff;
+    box-shadow:0 4px 10px rgba(0,0,0,.08);
+}
+
+.admin-btn:hover{
+    background:#8B4513;
+    color:#fff;
+    transform:translateY(-3px);
+}
+
+.admin-btn i{
+    font-size:18px;
+}
+
+/* ================= HERO ================= */
+
+.hero{
+    width:100%;
+    min-height:420px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:60px 20px;
+    background:linear-gradient(rgba(0,0,0,.55),rgba(0,0,0,.55)),
+    url("images/bakery.jpg") center/cover;
+}
+
+.hero-content{
+    max-width:750px;
+}
+
+.hero-content h1{
+    color:#fff;
+    font-size:52px;
+    margin-bottom:20px;
+}
+
+.hero-content p{
+    color:#eee;
+    font-size:18px;
+    line-height:1.8;
+}
+
+/* ================= PRODUCTS ================= */
+
+.products{
+    width:90%;
+    margin:60px auto;
+}
+
+.products h2{
+    text-align:center;
+    color:#8B4513;
+    margin-bottom:40px;
+    font-size:35px;
+}
+
+.product-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+    gap:30px;
+}
+
+/* ================= CARD ================= */
+
+.card{
+    background:#fff;
+    border-radius:18px;
+    overflow:hidden;
+    box-shadow:0 10px 20px rgba(0,0,0,.08);
+    transition:.35s;
+}
+
+.card:hover{
+    transform:translateY(-8px);
+}
+
+.card img{
+    width:100%;
+    height:230px;
+    object-fit:cover;
+}
+
+.card-content{
+    padding:20px;
+}
+
+.card-content h3{
+    color:#8B4513;
+    margin-bottom:10px;
+    font-size:23px;
+}
+
+.price{
+    color:#222;
+    font-size:20px;
+    font-weight:bold;
+    margin-bottom:10px;
+}
+
+.stock{
+    display:inline-block;
+    padding:8px 14px;
+    border-radius:30px;
+    background:#d4edda;
+    color:#155724;
+    font-size:14px;
+    font-weight:600;
+}
+
+.out{
+    background:#f8d7da;
+    color:#721c24;
+}
+
+/* ================= FOOTER ================= */
+
+footer{
+    background:#2d2a26;
+    color:#fff;
+    text-align:center;
+    padding:50px 20px;
+}
+
+footer h2{
+    color:#D4AF37;
+    margin-bottom:15px;
+}
+
+footer p{
+    margin:8px 0;
+    color:#ddd;
+}
+
+/* ================= SCROLL BAR ================= */
+
+::-webkit-scrollbar{
+    width:10px;
+}
+
+::-webkit-scrollbar-thumb{
+    background:#8B4513;
+    border-radius:20px;
+}
+
+::-webkit-scrollbar-track{
+    background:#eee;
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media(max-width:900px){
+
+header{
+
+    flex-direction:column;
+
+    gap:20px;
+
+}
+
+.logo h1{
+
+    font-size:26px;
+
+}
+
+.hero-content h1{
+
+    font-size:40px;
+
+}
+
+.products h2{
+
+    font-size:30px;
+
+}
+
+}
+
+@media(max-width:600px){
+
+.admin-btn{
+
+    width:100%;
+    justify-content:center;
+
+}
+
+.hero{
+
+    min-height:320px;
+
+}
+
+.hero-content h1{
+
+    font-size:30px;
+
+}
+
+.hero-content p{
+
+    font-size:16px;
+
+}
+
+.card img{
+
+    height:200px;
+
+}
+
+}

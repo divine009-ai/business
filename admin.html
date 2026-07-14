@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Izven Enterprises Nigeria Limited | Admin</title>
+
+    <link rel="stylesheet" href="admin.css">
+
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+</head>
+<body>
+
+<div class="container">
+
+    <!-- LEFT MENU -->
+
+    <aside class="sidebar">
+
+        <div class="logo">
+
+            <h2>IZVEN</h2>
+
+            <span>ENTERPRISES NIGERIA LIMITED</span>
+
+        </div>
+
+        <ul>
+
+            <li class="active" data-page="dashboard">
+
+                <i class="fa-solid fa-chart-simple"></i>
+
+                Dashboard
+
+            </li>
+
+            <li data-page="inventory">
+
+                <i class="fa-solid fa-boxes-stacked"></i>
+
+                Inventory
+
+            </li>
+
+            <li data-page="machines">
+
+                <i class="fa-solid fa-industry"></i>
+
+                Machines
+
+            </li>
+
+            <li data-page="reports">
+
+                <i class="fa-solid fa-file-lines"></i>
+
+                Daily Reports
+
+            </li>
+
+            <li id="logout">
+
+                <i class="fa-solid fa-right-from-bracket"></i>
+
+                Logout
+
+            </li>
+
+        </ul>
+
+    </aside>
+
+    <!-- MAIN -->
+
+    <main class="main">
+
+        <header>
+
+            <div>
+
+                <h1>Admin Dashboard</h1>
+
+                <p>
+                    Welcome back,
+                    <span id="adminEmail">
+                        Loading...
+                    </span>
+                </p>
+
+            </div>
+
+            <div class="time">
+
+                <span id="currentDate"></span>
+
+            </div>
+
+        </header>
+
+        <!-- DASHBOARD -->
+
+        <section id="dashboard" class="page active-page">
+
+            <div class="cards">
+
+                <div class="card">
+
+                    <i class="fa-solid fa-bread-slice"></i>
+
+                    <h2 id="totalProducts">0</h2>
+
+                    <p>Total Products</p>
+
+                </div>
+
+                <div class="card">
+
+                    <i class="fa-solid fa-industry"></i>
+
+                    <h2 id="totalMachines">0</h2>
+
+                    <p>Total Machines</p>
+
+                </div>
+
+                <div class="card">
+
+                    <i class="fa-solid fa-triangle-exclamation"></i>
+
+                    <h2 id="lowStock">0</h2>
+
+                    <p>Low Stock</p>
+
+                </div>
+
+                <div class="card">
+
+                    <i class="fa-solid fa-file"></i>
+
+                    <h2 id="todayReports">0</h2>
+
+                    <p>Today's Reports</p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- INVENTORY -->
+
+        <section id="inventory" class="page">
+
+            <div class="section-header">
+
+                <h2>Inventory</h2>
+
+                <button id="addProduct">
+
+                    <i class="fa-solid fa-plus"></i>
+
+                    Add Product
+
+                </button>
+
+            </div>
+
+            <table>
+
+                <thead>
+
+                    <tr>
+
+                        <th>Image</th>
+
+                        <th>Name</th>
+
+                        <th>Price</th>
+
+                        <th>Quantity</th>
+
+                        <th>Status</th>
+
+                        <th>Action</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody id="inventoryTable">
+
+                </tbody>
+
+            </table>
+
+        </section>
+
+        <!-- MACHINES -->
+
+        <section id="machines" class="page">
+
+            <div class="section-header">
+
+                <h2>
+
+                    Total Machines :
+                    <span id="machineCount">0</span>
+
+                </h2>
+
+                <button id="addMachine">
+
+                    <i class="fa-solid fa-plus"></i>
+
+                    Add Machine
+
+                </button>
+
+            </div>
+
+            <div id="machineCards">
+
+            </div>
+
+        </section>
+
+        <!-- DAILY REPORTS -->
+
+        <section id="reports" class="page">
+
+            <div class="section-header">
+
+                <h2>Daily Reports</h2>
+
+                <button id="newReport">
+
+                    <i class="fa-solid fa-plus"></i>
+
+                    New Report
+
+                </button>
+
+            </div>
+
+            <h3>Product Reports</h3>
+
+            <div id="productReports">
+
+            </div>
+
+            <br>
+
+            <h3>Machine Reports</h3>
+
+            <div id="machineReports">
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/10.13.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.13.2/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.13.2/firebase-auth-compat.js"></script>
+
+<script src="firebase.js"></script>
+<script src="dashboard.js"></script>
+<script src="inventory.js"></script>
+<script src="machines.js"></script>
+<script src="reports.js"></script>
+<script src="auth.js"></script>
+
+<script>
+
+firebase.auth().onAuthStateChanged(user => {
+
+    if (!user) {
+
+        window.location.href = "login.html";
+
+    }
+
+});
+</script>
+
+</body>
+</html>
